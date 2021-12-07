@@ -1,4 +1,4 @@
-### Raspberry-pi 3b+ I2C module support
+### I2C module support for Raspberry-pi
 
  * Motivation: <br>
 I2C module was a new component which was unexplored for the yocto as per wikipage.<br>
