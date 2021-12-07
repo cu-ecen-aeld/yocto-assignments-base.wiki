@@ -14,9 +14,12 @@ Following configurations are verified for Raspberry-pi 3b+
 
  * Testing: <br>
 After successful boot, following verifications would pass <br>
+1. Run ```lsmod | grep i2c``` to verify if I2C module is loaded. <br>
+2. Run ```i2c-detect -y 1``` to verify that the I2C device connected to I2C bus is in good condition. <br>
 
-1. Run ```lsmod | grep i2c``` to verify if I2C module is loaded.
-2. Run ```i2c-detect -y 1``` to verify that the I2C device connected to I2C bus is in good condition.
+![I2C_Support](https://github.com/cu-ecen-aeld/final-project-Rishab-Shah/blob/master/extra_credits/I2C_Support.jpg)<br>
+
+
 
  * References: <br>
 https://forums.raspberrypi.com/viewtopic.php?t=298693 <br>
