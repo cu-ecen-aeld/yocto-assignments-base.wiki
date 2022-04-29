@@ -1,0 +1,36 @@
+### SPI module support for Raspberry-pi
+
+ * Motivation: <br>
+As per the wiki page for yocto, the SPI protocol support was not available for the yocto build. As SPI is one of the important protocols used for communication between two different devices, students can build their user application code that establishes communication between two SPI devices. 
+ <br>
+
+ * Implementation: <br>
+Please refer Pull Request: <br>
+Following configurations are verified for Raspberry-pi 3b+
+1) To enable SPI module, in the core-aesd-image bb file, "ENABLE_SPI_BUS = \"1\"" or the local.conf can also be modified
+2) To autoload the SPI module, in build.sh add, "KERNEL_MODULE_AUTOLOAD:rpi += \"spidev\""
+3) To add spi tools support, "IMAGE_INSTALL:append = \"spi-tools”\”
+4) Checking whether the spi module and autoload the spi module, use the following checks available in the above pull request
+5) For verification purposes, a loop backtest is performed where MISO and MOSI pins are connected together to verify the SPI functionality. The loopback test code can be found here![Spi Loopback test](https://github.com/rm-hull/spidev-test)
+6) We need to modify the bb file to install the executable in the yocto build. The bb file modification can be found in the links shared above
+7) After creating the spi package,in the core-aesd-image bb file add, CORE_IMAGE_EXTRA_INSTALL +=\” spi-config \” to include the package. 
+8) In the core-aesd-image bb file
+
+ * Verification: <br>
+After booting, the following commands can verify whether the SPI module is installed properly <br>
+1) lsmod | grep spi <br>
+2) To access SPI interfaces from user space, the kernel provides us entry points as special files in /dev. This requires the loading of the following module. modprobe spidev <br>
+The /dev/spidev0.0 interface can be queried by the following command
+spi-config -d /dev/spidev0.0 -q
+
+Running loopback test to verify the SPI functionality. The MOSI and MISO (GPIO 10 and GPIO 9 pins) in raspberry pi 3b+ is connected. The loopback test will send a string from MOSI pins and MISO will echo the same data sent by MOSI pin.
+1) In the first command the pin was not interconnected, we cannot get receive data sent by MOSI pin in MISO
+2) In the second command, the pin was connected, we can get  receive data sent by MOSI pin in MISO
+
+*References<br>
+https://www.rpsys.net/yocto-docs/dev-manual/dev-manual-common-tasks.html<br>
+https://www.yoctoproject.org/pipermail/yocto/2015-December/027653.html<br>
+https://www.sigmdel.ca/michel/ha/rpi/spi_on_pi_en.html<br>
+
+
+
