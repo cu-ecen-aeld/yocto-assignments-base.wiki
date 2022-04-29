@@ -16,10 +16,12 @@ Following configurations are verified for Raspberry-pi 3b+
 8) Now run build.sh tom include the SPI support
 
  * Verification: <br>
+
 After booting, the following commands can verify whether the SPI module is installed properly <br>
 1) ```lsmod | grep spi``` <br>
 2) To access SPI interfaces from user space, the kernel provides us entry points as special files in /dev. This requires the loading of the following module. ```modprobe spidev``` <br>
 3) The /dev/spidev0.0 interface can be queried by the following command ```spi-config -d /dev/spidev0.0 -q``` <br>
+
 Running loopback test to verify the SPI functionality. The MOSI and MISO (GPIO 10 and GPIO 9 pins) in raspberry pi 3b+ is connected. The loopback test will send a string from MOSI pins and MISO will echo the same data sent by MOSI pin.
 1) In the first command the pin was not interconnected, we cannot get receive data sent by MOSI pin in MISO
 2) In the second command, the pin was connected, we can get  receive data sent by MOSI pin in MISO
