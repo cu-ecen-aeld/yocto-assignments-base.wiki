@@ -25,7 +25,7 @@ Running loopback test to verify the SPI functionality. The MOSI and MISO (GPIO 1
 1) In the first command the pin was not interconnected, we cannot get receive data sent by MOSI pin in MISO
 2) In the second command, the pin was connected, we can get  receive data sent by MOSI pin in MISO
 
-*References<br>
+* References: <br>
 https://www.rpsys.net/yocto-docs/dev-manual/dev-manual-common-tasks.html<br>
 https://www.yoctoproject.org/pipermail/yocto/2015-December/027653.html<br>
 https://www.sigmdel.ca/michel/ha/rpi/spi_on_pi_en.html<br>
