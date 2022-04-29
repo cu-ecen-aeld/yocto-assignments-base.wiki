@@ -8,7 +8,7 @@ Please refer Pull Request: <br>
 Following configurations are verified for Raspberry-pi 3b+
 1) To enable SPI module, in the core-aesd-image bb file, ```ENABLE_SPI_BUS = 1``` or the local.conf can also be modified
 2) To autoload the SPI module, in build.sh add, ```KERNEL_MODULE_AUTOLOAD:rpi += spidev```
-3) To add spi tools support, ```"IMAGE_INSTALL:append = spi-tools```
+3) To add spi tools support, ```IMAGE_INSTALL:append = spi-tools```
 4) Checking whether the spi module and autoload the spi module, use the following checks available in the above pull request
 5) For verification purposes, a loop backtest is performed where MISO and MOSI pins are connected together to verify the SPI functionality. The loopback test code can be found here![Spi Loopback test](https://github.com/rm-hull/spidev-test)
 6) We need to modify the bb file to install the executable in the yocto build. The bb file modification can be found in the links shared above
