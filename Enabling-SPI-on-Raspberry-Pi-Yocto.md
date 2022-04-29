@@ -6,7 +6,7 @@ As per the wiki page for yocto, the SPI protocol support was not available for t
  * Implementation: <br>
 Please refer Pull Request: <br>
 Following configurations are verified for Raspberry-pi 3b+
-1) To enable SPI module, in the core-aesd-image bb file, ```ENABLE_SPI_BUS = 1``` or the local.conf can also be modified
+1) To enable SPI module, in the core-aesd-image bb file,```ENABLE_SPI_BUS = 1``` or the local.conf can also be modified
 2) To autoload the SPI module, in build.sh add, ```KERNEL_MODULE_AUTOLOAD:rpi += spidev```
 3) To add spi tools support, ```IMAGE_INSTALL:append = spi-tools```
 4) Checking whether the spi module and autoload the spi module, use the following checks available in the above pull request
@@ -19,7 +19,7 @@ Following configurations are verified for Raspberry-pi 3b+
 After booting, the following commands can verify whether the SPI module is installed properly <br>
 1) ```lsmod | grep spi``` <br>
 2) To access SPI interfaces from user space, the kernel provides us entry points as special files in /dev. This requires the loading of the following module. ```modprobe spidev``` <br>
-The /dev/spidev0.0 interface can be queried by the following command ```spi-config -d /dev/spidev0.0 -q```
+3) The /dev/spidev0.0 interface can be queried by the following command ```spi-config -d /dev/spidev0.0 -q```
 
 Running loopback test to verify the SPI functionality. The MOSI and MISO (GPIO 10 and GPIO 9 pins) in raspberry pi 3b+ is connected. The loopback test will send a string from MOSI pins and MISO will echo the same data sent by MOSI pin.
 1) In the first command the pin was not interconnected, we cannot get receive data sent by MOSI pin in MISO
