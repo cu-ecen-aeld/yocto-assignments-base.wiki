@@ -1,9 +1,8 @@
-## Debugging support for yocto build (Tested with Raspebrry pi)
 
- * Motivation: <br>
+## Motivation: <br>
 While I was implementing the socket application, I ran in to segfault issue. As per the wiki page, there was no gdb support added to the yocto build. For projects involving socket communication, linked lists and other data structures, there are good chances students will run into a segmentation fault.<br>
 
- * Implementation: <br>
+## Implementation: <br>
 ### Gdb
 Make the changes in your core-aesd-image file. Following configurations are verified for Raspberry-pi 3b+<br>
 1) To add gdb in the image, ```IMAGE_INSTALL:append = gdb```
@@ -18,7 +17,7 @@ Make the changes in your core-aesd-image file. Following configurations are veri
 1) To add valgrind support in the image, add in build.sh, ```IMAGE_INSTALL:append = valgrind```
 2) To add the debug and profiling tools. Add in build.sh ```IMAGE_FEATURES += tools-debug tools-profile eclipse-debug```
 
- * Verification: <br>
+## Verification: <br>
 ### Gdb
 1) After booting, we will run an executable that has a segfault issue and the other code without a segfault issue. Do to the executable directory and type gdb <executable name>. You can give ‘r’ for run command and bt for backtrace. The below image is a segfault program where the IP address is not provided with a client which resulted in a segfault.
 ![gdbsupportsegfault](https://user-images.githubusercontent.com/89858015/166079952-e3bf1861-ac01-469c-ba5f-d742910a915f.jpg)
@@ -44,8 +43,7 @@ target remote 10.0.0.35:1234
 
 2) The memory leak information is provided at the end
 
-
-* References: <br>
+## References: <br>
 1) https://mikeframpo.net/notes/2021/06/20/yocto-debugging-gdb.html
 2)https://eastrivervillage.com/debugging-application-with-cross-gdb-yocto/#:~:text=Add%20gdbserver%20tool%20to%20the,gdbserver%20that%20listens%20on%20network.&text=It%20will%20start%20the%20program,for%20remote%2Dgdb%20to%20attach.
 
