@@ -1,12 +1,12 @@
 ### SPI module support for Raspberry-pi
 
  * Motivation: <br>
-As per the wiki page for yocto, the SPI protocol support was not available for the yocto build. As SPI is one of the important protocols used for communication between two different devices, students can build their user application code that establishes communication between two SPI devices. 
- <br>
+As per the wiki page for yocto, the SPI protocol support was not available for the yocto build. As SPI is one of the important protocols used for communication between two different devices, students can build their user application code that establishes communication between two SPI devices.<br>
+
  * Implementation: <br>
 Please refer Pull Request: <br>
 Following configurations are verified for Raspberry-pi 3b+
-1) To enable SPI module, in the core-aesd-image bb file,```ENABLE_SPI_BUS = 1```or the local.conf can also be modified
+1) To enable SPI module, in the core-aesd-image bb file, ```ENABLE_SPI_BUS = 1``` or the local.conf can also be modified
 2) To autoload the SPI module, in build.sh add, ```KERNEL_MODULE_AUTOLOAD:rpi += spidev```
 3) To add spi tools support,```IMAGE_INSTALL:append = spi-tools```
 4) Checking whether the spi module and autoload the spi module, use the following checks available in the above pull request
