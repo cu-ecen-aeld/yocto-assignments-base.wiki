@@ -1,4 +1,4 @@
-### SPI module support for Raspberry-pi
+## SPI module support for Raspberry-pi
 
  * Motivation: <br>
 As per the wiki page for yocto, the SPI protocol support was not available for the yocto build. As SPI is one of the important protocols used for communication between two different devices, students can build their user application code that establishes communication between two SPI devices.<br>
