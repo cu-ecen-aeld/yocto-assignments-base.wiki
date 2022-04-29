@@ -31,17 +31,22 @@ gdbserver :PORTNUMBER "executable path"
 In the image, the command given is
 gdbserver :1234 /usr/bin/client where 1234 is the port number 
 
+![remotegdbclienttarget](https://user-images.githubusercontent.com/89858015/166081103-17454c9a-bf37-4996-823f-d8668b76580c.jpg)
+
 2) From host Rpi we will debug an application in the target raspberry pi. We need to enter gdb mode in host Rpi. As you can see in the below image, the host Rpi (10.0.0.38) is connected to target Rpi(10.0.0.38) by the command 
 (target remote <hostRpi IP address:PORTNUMBER>.
 In this example the command given is
 target remote 10.0.0.35:1234 
 
 3) The required object files are read from the target Rpi. We have to give run and continue commands to debug the target application
+![remotegdbclienthost](https://user-images.githubusercontent.com/89858015/166081263-4ddddcf1-7a22-4554-8061-1e7a9ff0e9a9.jpg)
 
 ### Valgrind
 1) After bootup of Rpi, the valgrind functionality can be checked by giving the following command valgrind --leak-check=full -v "executable path". In the following image, I have tested the client application through Valgrind.
+![valgrind1](https://user-images.githubusercontent.com/89858015/166081272-d7b8c362-4345-4b7f-9bcc-3168e244c86a.jpg)
 
 2) The memory leak information is provided at the end
+![valgrind2](https://user-images.githubusercontent.com/89858015/166081285-4a96e5a9-d46e-4e93-85b9-ead0f0d41dbc.jpg)
 
 ## References: <br>
 1) https://mikeframpo.net/notes/2021/06/20/yocto-debugging-gdb.html
