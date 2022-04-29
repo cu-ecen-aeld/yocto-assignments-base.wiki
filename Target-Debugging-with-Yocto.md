@@ -50,5 +50,5 @@ target remote 10.0.0.35:1234
 
 ## References: <br>
 1) https://mikeframpo.net/notes/2021/06/20/yocto-debugging-gdb.html
-2) https://eastrivervillage.com/debugging-application-with-cross-gdb yocto/#:~:text=Add%20gdbserver%20tool%20to%20the,gdbserver%20that%20listens%20on%20network.&text=It%20will%20start%20the%20program,for%20remote%2Dgdb%20to%20attach.
+2) https://www.oreilly.com/library/view/mastering-embedded-linux/9781787283282/25b6d1c4-80e9-46da-b0be-8bd333631c7d.xhtml
 
