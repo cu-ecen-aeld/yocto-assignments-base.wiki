@@ -4,29 +4,29 @@
 While I was implementing the socket application, I ran in to segfault issue. As per the wiki page, there was no gdb support added to the yocto build. For projects involving socket communication, linked lists and other data structures, there are good chances students will run into a segmentation fault.<br>
 
  * Implementation: <br>
-###Gdb
+### Gdb
 Make the changes in your core-aesd-image file. Following configurations are verified for Raspberry-pi 3b+<br>
 1) To add gdb in the image, ```IMAGE_INSTALL:append = gdb```
 2) To add debug tools support in the yocto build, ```IMAGE_FEATURES += tools-debug```
 3) Now run build.sh to add the gdb support
 
-###RemoteGdb
+### RemoteGdb
 1) To add gdb server in the image, add in the image ```IMAGE_INSTALL:append = gdb gdbserver ```
 2) To add debug & profiling, tools support and in the yocto build. We also need to add all the source and debug packages for remote debugging to work. ```IMAGE_FEATURES += tools-debug  src-pkgs dbg-pkgs``` in the image
 
-###Valgrind
+### Valgrind
 1) To add valgrind support in the image, add in build.sh, ```IMAGE_INSTALL:append = valgrind```
 2) To add the debug and profiling tools. Add in build.sh ```IMAGE_FEATURES += tools-debug tools-profile eclipse-debug```
 
  * Verification: <br>
-###Gdb
+### Gdb
 1) After booting, we will run an executable that has a segfault issue and the other code without a segfault issue. Do to the executable directory and type gdb <executable name>. You can give ‘r’ for run command and bt for backtrace. The below image is a segfault program where the IP address is not provided with a client which resulted in a segfault.
 ![gdbsupportsegfault](https://user-images.githubusercontent.com/89858015/166079952-e3bf1861-ac01-469c-ba5f-d742910a915f.jpg)
 
 2) In the second image, the code does not have a segfault issue. 
 ![codewithnosegfault](https://user-images.githubusercontent.com/89858015/166080005-8d515307-adc6-4e74-8325-7800be0f3e92.jpg)
 
-###RemoteGdb
+### RemoteGdb
 1) The remote gdb support is verified using two raspberry pi. One acting as the target and the other one acting as a host. In the target Rpi with Ip address 10.0.0.35, the executable is run through gdbserver with the following command.
 gdbserver :PORTNUMBER "executable path"
 In the image, the command given is
@@ -39,7 +39,7 @@ target remote 10.0.0.35:1234
 
 3) The required object files are read from the target Rpi. We have to give run and continue commands to debug the target application
 
-###Valgrind
+### Valgrind
 1) After bootup of Rpi, the valgrind functionality can be checked by giving the following command valgrind --leak-check=full -v "executable path". In the following image, I have tested the client application through Valgrind.
 
 2) The memory leak information is provided at the end
