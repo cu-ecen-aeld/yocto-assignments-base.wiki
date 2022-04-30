@@ -37,7 +37,9 @@ This element delivers data to a streaming server via RTMP. It uses librtmp, and 
 This plugin reads data from a local or remote location specified by an URI. This location can be specified using any protocol supported by the RTMP library, i.e. rtmp, rtmpt, rtmps, rtmpe, rtmfp, rtmpte and rtmpts. The URL/location can contain extra connection or session parameters for librtmp, such as 'flashver=version'. Of particular interest can be setting live=1 to certain RTMP streams that don't seem to be playing otherwise.
 
 
-[GStreamer RTMP from Bad Plug-ins](https://gstreamer.freedesktop.org/documentation/rtmp/index.html?gi-language=c)
+RTMP plugins are included with the [gst-plugins-bad](https://gstreamer.freedesktop.org/modules/gst-plugins-bad.html) by installing this package to our build will help to use RTMP elements in our pipeline. Alternatively, we can also install only RTMP plugins instead of using the bad-plugins package.
+
+Read more about [GStreamer RTMP](https://gstreamer.freedesktop.org/documentation/rtmp/index.html?gi-language=c)
 
 ## Example setup to use RTMP
 
