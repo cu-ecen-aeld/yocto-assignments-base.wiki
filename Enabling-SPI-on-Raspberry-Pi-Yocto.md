@@ -8,7 +8,7 @@ Please refer Pull Request: <br>
 The changes can be made in build.sh which can be found [here](https://github.com/cu-ecen-aeld/final-project-shreyan-collab/blob/main/build.sh) or <br>
 The Changes can be made in the image which can be found [here](https://github.com/cu-ecen-aeld/final-project-shreyan-collab/blob/main/meta-aesd/recipes-aesd-assignments/images/core-image-aesd.bb)<br>
 Following configurations are verified for Raspberry-pi 3b+
-1) To enable SPI module, in the core-aesd-image bb file, ```ENABLE_SPI_BUS = 1``` or the local.conf can also be modified
+1) To enable SPI module, in the image,add ```ENABLE_SPI_BUS = 1``` or the local.conf can also be modified
 2) To autoload the SPI module,add ```KERNEL_MODULE_AUTOLOAD:rpi += spidev```
 3) To add spi tools support,```IMAGE_INSTALL:append = spi-tools```. 
 4) Checking whether the spi module and autoload the spi module, use the following checks available in the above pull request or see the build.sh
