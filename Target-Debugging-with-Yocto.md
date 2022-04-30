@@ -4,7 +4,7 @@ While I was implementing the socket application, I ran in to segfault issue. As 
 
 ## Implementation: <br>
 The changes can be made in build.sh which can be found [here](https://github.com/cu-ecen-aeld/final-project-shreyan-collab/blob/main/build.sh) or <br>
-The Changes can be made in the image  which can be found [here](https://github.com/cu-ecen-aeld/final-project-shreyan-collab/blob/main/meta-aesd/recipes-aesd-assignments/images/core-image-aesd.bb)<br>
+The changes can be made in the image  which can be found [here](https://github.com/cu-ecen-aeld/final-project-shreyan-collab/blob/main/meta-aesd/recipes-aesd-assignments/images/core-image-aesd.bb)<br>
 ### Gdb
 Make the changes in image. Following configurations are verified for Raspberry-pi 3b+<br>
 1) To add gdb in the image, ```IMAGE_INSTALL:append = gdb```
