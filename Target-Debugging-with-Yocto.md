@@ -3,19 +3,21 @@
 While I was implementing the socket application, I ran in to segfault issue. As per the wiki page, there was no gdb support added to the yocto build. For projects involving socket communication, linked lists and other data structures, there are good chances students will run into a segmentation fault.<br>
 
 ## Implementation: <br>
+The changes can be made in build.sh which can be found [here](https://github.com/cu-ecen-aeld/final-project-shreyan-collab/blob/main/build.sh) or <br>
+The Changes can be made in the image  which can be found [here](https://github.com/cu-ecen-aeld/final-project-shreyan-collab/blob/main/meta-aesd/recipes-aesd-assignments/images/core-image-aesd.bb)<br>
 ### Gdb
-Make the changes in your core-aesd-image file. Following configurations are verified for Raspberry-pi 3b+<br>
+Make the changes in image. Following configurations are verified for Raspberry-pi 3b+<br>
 1) To add gdb in the image, ```IMAGE_INSTALL:append = gdb```
 2) To add debug tools support in the yocto build, ```IMAGE_FEATURES += tools-debug```
 3) Now run build.sh to add the gdb support
 
 ### RemoteGdb
-1) To add gdb server in the image, add in the image ```IMAGE_INSTALL:append = gdb gdbserver ```
+1) To add gdb server in the image, add  ```IMAGE_INSTALL:append = gdb gdbserver ```
 2) To add debug & profiling, tools support and in the yocto build. We also need to add all the source and debug packages for remote debugging to work. ```IMAGE_FEATURES += tools-debug  src-pkgs dbg-pkgs``` in the image
 
 ### Valgrind
-1) To add valgrind support in the image, add in build.sh, ```IMAGE_INSTALL:append = valgrind```
-2) To add the debug and profiling tools. Add in build.sh ```IMAGE_FEATURES += tools-debug tools-profile eclipse-debug```
+1) To add valgrind support in the image,```IMAGE_INSTALL:append = valgrind```
+2) To add the debug and profiling tools, ```IMAGE_FEATURES += tools-debug tools-profile eclipse-debug```
 
 ## Verification: <br>
 ### Gdb
