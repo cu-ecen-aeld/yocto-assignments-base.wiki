@@ -3,11 +3,11 @@ This page includes the procedure involved in setting up the Yocto build to fetch
 
 ## Introduction
 ### GStreamer
-GStreamer is a library for constructing graphs of media-handling components. The applications it supports range from simple Ogg/Vorbis playback, and audio/video streaming to complex audio (mixing) and video (non-linear editing) processing.
+GStreamer is a library for constructing graphs of media-handling components. The applications it supports range from simple Ogg/Vorbis playback, audio/video streaming to complex audio (mixing) and video (non-linear editing) processing.
 
 GStreamer is released under the LGPL. The 1. x series is API and ABI stable and supersedes the previous stable 0.10 series. Both can be installed in parallel.
 
-It works with all major operating systems like Linux, Windows, Android, and iOS. GStreamer uses its [plug-ins](https://gstreamer.freedesktop.org/documentation/plugins_doc.html?gi-language=c) to provide codecs, and support for multiple container formats, filters, etc.
+It works with all major operating systems like Linux, Windows, Android, and iOS. GStreamer uses its [plug-ins](https://gstreamer.freedesktop.org/documentation/plugins_doc.html?gi-language=c) to provide codecs, support for multiple container formats, filters, etc.
 
 [Read more..](https://gstreamer.freedesktop.org/)
 
@@ -46,7 +46,7 @@ Note: We can find all the multimedia recipes inside `poky/meta/recipes-multimedi
 
  `vim conf/bblayers.conf`
 
-Modify the content as shown below and replace {PATH} with the absolute path to your poky directory  
+Modify the content as shown below and replace {PATH} with absolute path to your poky directory  
 
 ```
 # POKY_BBLAYERS_CONF_VERSION is increased each time build/conf/bblayers.conf
@@ -72,28 +72,8 @@ BBLAYERS ?= " \
 
 ### Step 4: Modify build.sh to specify the features
 
+To create a bootable image in the format WIC.bz2.   
 ```
-git submodule init
-git submodule sync
-git submodule update
-
-# local.conf won't exist until this step on first execution
-source poky/oe-init-build-env
-
-CONFLINE="MACHINE = \"beaglebone-yocto\""
-
-cat conf/local.conf | grep "${CONFLINE}" > /dev/null
-local_conf_info=$?
-
-if [ $local_conf_info -ne 0 ];then
-	echo "Append ${CONFLINE} in the local.conf file"
-	echo ${CONFLINE} >> conf/local.conf
-	
-else
-	echo "${CONFLINE} already exists in the local.conf file"
-fi
-
-# To create image 
 IMAGE="IMAGE_FSTYPES = \"wic.bz2\""
 
 cat conf/local.conf | grep "${IMAGE}" > /dev/null
@@ -105,19 +85,10 @@ if [ $local_image_info -ne 0 ];then
 else
 	echo "${IMAGE} already exists in the local.conf file"
 fi
+```
 
-
-bitbake-layers show-layers | grep "meta-aesd" > /dev/null
-layer_info=$?
-
-if [ $layer_info -ne 0 ];then
-	echo "Adding meta-aesd layer"
-	bitbake-layers add-layer ../meta-aesd
-else
-	echo "meta-aesd layer already exists"
-fi
-
-#Add wifi support
+To add wifi support:   
+```
 DISTRO_F="DISTRO_FEATURES:append = \" wifi\""
 
 cat conf/local.conf | grep "${DISTRO_F}" > /dev/null
@@ -129,9 +100,10 @@ if [ $local_distro_info -ne 0 ];then
 else
 	echo "${DISTRO_F} already exists in the local.conf file"
 fi
+```
 
-
-#add firmware support and wifi details, add camera related package support
+Add GStreamer supported packages and plugins required to support GStreamer pipeline elements in the built Yocto Image:
+```
 IMAGE_ADD="IMAGE_INSTALL:append = \"	v4l-utils python3 ntp wpa-supplicant 
 							  fbida fbgrab ffmpeg imagemagick gstreamer1.0 
             				  gstreamer1.0-plugins-good gstreamer1.0-plugins-base  
@@ -163,7 +135,18 @@ if [ $local_licn_info -ne 0 ];then
 else
 	echo "${LICENCE} already exists in the local.conf file"
 fi
+```
+Most of the plugins required for the basic video transmission pipelines are in [gst-plugins-good](https://gstreamer.freedesktop.org/modules/gst-plugins-good.html) and [gst-plugins-ugly](https://gstreamer.freedesktop.org/modules/gst-plugins-ugly.html) package.   
+Read more about plugins [here](https://gstreamer.freedesktop.org/modules/).
 
+
+
+If any plugins are missing from the packages we installed above.   
+The individual plugins can be installed as below.   
+Here we are installing three such plugins required for our pipeline i.e., x264, voaacenc, and RTMP.   
+
+x264:
+```
 # Adding required gstreamer Package_configs for x264 to local.conf file
 cat conf/local.conf | grep "x264" > /dev/null
 local_licn_info=$?
@@ -174,7 +157,9 @@ if [ $local_licn_info -ne 0 ];then
 else
          echo " x264 package congigurations already exists in local.conf"
 fi
-
+```
+VOAACENC:
+```
 # Adding required gstreamer Package_configs for voaacenc to local.conf file
 cat conf/local.conf | grep " voaacenc" > /dev/null
 local_licn_info=$?
@@ -185,7 +170,10 @@ if [ $local_licn_info -ne 0 ];then
 else
          echo " voaacenc package congigurations already exists in local.conf"
 fi
+```
 
+RTMP:
+```
 # Adding required gstreamer Package_configs for rtmp to local.conf file
 cat conf/local.conf | grep " rtmp" > /dev/null
 local_licn_info=$?
@@ -197,7 +185,10 @@ else
          echo " rtmp package congigurations already exists in local.conf"
 fi
 
+```
 
+To add meta open embedded layer to the build. Since we are using multimedia and other such supported sub-layers from meta openembedded. We need to add these layers to the build.   
+```
 #Add meta-oe from openembedded
 bitbake-layers show-layers | grep "meta-oe" > /dev/null
 layer_oe_info=$?
@@ -208,18 +199,10 @@ if [ $layer_oe_info -ne 0 ];then
 else
 	echo "meta-oe layer already exists"
 fi
+```
 
-#Add meta-python from openembedded
-bitbake-layers show-layers | grep "meta-python" > /dev/null
-layer_python_info=$?
-
-if [ $layer_python_info -ne 0 ];then
-	echo "Adding meta-python layer"
-	bitbake-layers add-layer ../meta-openembedded/meta-python
-else
-	echo "meta-python layer already exists"
-fi
-
+To add a meta networking layer to the build.
+```
 #Add meta-networking from openembedded
 bitbake-layers show-layers | grep "meta-networking" > /dev/null
 layer_networking_info=$?
@@ -230,11 +213,9 @@ if [ $layer_networking_info -ne 0 ];then
 else
 	echo "meta-networking layer already exists"
 fi
-
-set -e
-bitbake core-image-aesd
 ```
-[build.sh](https://github.com/cu-ecen-aeld/final-project-jasan2303/blob/master/build.sh)
+
+Note: Complete [build.sh](https://github.com/cu-ecen-aeld/final-project-jasan2303/blob/master/build.sh) script.    
 
 Yocto will look for these packages in the meta-layers specified in bblayer.conf and perform several tasks upon them, in the end, adding these as ready to use in the Yocto Image.
 
@@ -247,8 +228,8 @@ Run the build script to build the Yocto Image
 
 Copy the Yocto .wic image file locally and deploy the image to the micro SD card
 
-`sudo dd if=/build/tmp/deploy/images/beaglebone-yocto/core-image-aesd-beaglebone-yocto.wic of=/dev/sdc`  
-*WARNING: replace /dev/sdc with your sdcard device 
+`sudo dd if=/build/tmp/deploy/images/beaglebone-yocto/core-image-aesd-beaglebone-yocto.wic of=/dev/sdx`  
+*WARNING: replace /dev/sdx with your sdcard device 
 
 ## Test GStreamer
 
@@ -293,7 +274,7 @@ We can also use a custom video source by modifying the above server pipeline as 
 ```
 $ gst-launch-1.0 -v filesrc location={PATH-TO-VIDEO}  ! decodebin !  videoconvert ! x264enc ! video/x-h264 ! rtph264pay ! udpsink host=IP port=5000
 ```
-Note: replace {PATH-TO-VIDEO} by the path to the video file.  
+Note: replace {PATH-TO-VIDEO} by path to the video file.  
 
 An example is shown below:
 
@@ -313,7 +294,7 @@ As shown below:
 
 ![image](https://user-images.githubusercontent.com/47562746/165003821-73b14a89-d2e6-4e10-9d29-030aff7b5c0a.png)
 
-Example 2: We can also use the application to stream video
+Example 2: We can also use application to stream video
 
 * [Server application](https://github.com/cu-ecen-aeld/final-project-ajsanthosh14/blob/main/scripts/server.c)
 
