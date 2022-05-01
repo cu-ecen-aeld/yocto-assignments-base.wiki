@@ -1,11 +1,11 @@
 ## SPI module support for Raspberry-pi
 
- * Motivation: <br>
+### Motivation: <br>
 As per the wiki page for yocto, the SPI protocol support was not available for the yocto build. As SPI is one of the important protocols used for communication between two different devices, students can build their user application code that establishes communication between two SPI devices.<br>
 
- * Implementation: <br>
+### Implementation: <br>
 Please refer Pull Request: [here](https://github.com/cu-ecen-aeld/yocto-assignments-base/pull/6) <br>
-Following configurations are verified for Raspberry-pi 3b+
+Following configurations are verified for Raspberry-pi 3b+ <br>
 1) To enable SPI module, in the image,add ```ENABLE_SPI_BUS = 1``` or the local.conf can also be modified
 2) To autoload the SPI module,add ```KERNEL_MODULE_AUTOLOAD:rpi += spidev```
 3) To add spi tools support,```IMAGE_INSTALL:append = spi-tools```. 
@@ -16,8 +16,7 @@ Following configurations are verified for Raspberry-pi 3b+
 8) After creating the spi package,in the image add, ```CORE_IMAGE_EXTRA_INSTALL += spi-config``` to include the package. 
 9) Now run build.sh tom include the SPI support
 
- * Verification: <br>
-
+### Verification: <br>
 After booting, the following commands can verify whether the SPI module is installed properly <br>
 1) ```lsmod | grep spi``` <br>
 2) To access SPI interfaces from user space, the kernel provides us entry points as special files in /dev. This requires the loading of the following module. ```modprobe spidev``` <br>
@@ -31,7 +30,7 @@ Running loopback test to verify the SPI functionality. The MOSI and MISO (GPIO 1
 
 ![spiloopbacktest](https://user-images.githubusercontent.com/89858015/166079240-315b9678-8f10-49f1-97be-72dc8b451055.jpg)
 
-* References: <br>
+### References: <br>
 https://www.rpsys.net/yocto-docs/dev-manual/dev-manual-common-tasks.html<br>
 https://www.yoctoproject.org/pipermail/yocto/2015-December/027653.html<br>
 https://www.sigmdel.ca/michel/ha/rpi/spi_on_pi_en.html<br>
