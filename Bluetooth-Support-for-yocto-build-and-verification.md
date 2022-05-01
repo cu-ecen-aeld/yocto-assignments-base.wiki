@@ -17,14 +17,20 @@ After booting, the following commands can verify whether the bluetooth is instal
 2. To Identify the Bluetooth device specification: hciconfig -a
 3. To get the bluetooth MAC address: hcitool dev
 4. To scan the nearby devices: hcitool -i hci0 scan, you can also scan for the devices from the below commands
+![BluetoothSetup](https://user-images.githubusercontent.com/89858015/166157067-face9243-70df-4846-8759-213cafe03022.jpg)
+
 
 ### Scanning, pairing, connecting, removing a device, info about the pair device
 Alternatively, we can scan, pair, connect and remove the Bluetooth devices by the following commands Bluetoothctl is an interactive and easy-to-use tool for controlling Bluetooth devices. To enter the Bluetooth interactive mode, enter bluetoothctl in the console <br>
 1. scan on - To scan the nearby devices
 2. pair <MAC ADDRESS> - To pair with the device, in Fig 2 I have given pair 4C:4F:EE:EC:B5:82
-3. connect <MAC ADDRESS> - To connect with the device, in Fig 3, I have given connect 4C:4F:EE:EC:B5:82, (In fig 2, the connection is successfull)
-4. Trust <MAC ADDRESS> - To trust the paired device to connect easily in the future, 
-5. Info <MAC ADDRESS> - To get the info of the paired device, info 4C:4F:EE:EC: B5:82
+3. connect <MAC ADDRESS> - To connect with the device, in Fig 3, I have given connect 4C:4F:EE:EC:B5:82, (In fig 2, the connection is successful)
+4. remove <MAC ADDRESS> - To remove a paired a device from the Bluetooth 
+5. trust <MAC ADDRESS> - To trust the paired device to connect easily in the future, 
+6. info <MAC ADDRESS> - To get the info of the paired device, info 4C:4F:EE:EC: B5:82
+![bluetooth_pair_connect](https://user-images.githubusercontent.com/89858015/166157074-4c8b59b1-e134-4f77-92ad-c070e7b39307.jpg)
+![BluetoothRemove](https://user-images.githubusercontent.com/89858015/166157085-00dc3dc2-a009-4857-8f1a-b722e12cddbb.jpg)
+![info trust](https://user-images.githubusercontent.com/89858015/166157096-0f902f3a-64c5-413a-91b8-f144ca6c88a1.jpg)
 
 ## Future Work
 After connecting the device, we can use obexftp to send files over the Bluetooth or we can also transmit sensor data over Bluetooth to smartphone or any other device
