@@ -1,7 +1,7 @@
 ## Outline:
 In this module, we will see the changes needed in the yocto configuration file to setup Bluetooth, pair and connect a smartphone with raspberry pi 3b+ <br>
 
-## Changes github Link
+## Github Link
 The changes can be made in build.sh which can be found [here](https://github.com/cu-ecen-aeld/final-project-shreyan-collab/blob/main/build.sh)
 
 ## Implementation
