@@ -18,10 +18,9 @@ After booting, the following commands can verify whether the CAN  module is inst
 1. ```lsmod | grep can```
 2. ```dmesg | grep -i can```
 
-##Future Work / Next steps 
+## Future Work / Next steps 
 ### Verfication
-We have to verify whether the CAN bus is established by connecting it with a CAN device or establishing CAN communication between two raspberry pi's<br>
-The Raspberry Pi does not have an inherent CAN support, due to the Raspberry Pi’s Broadcom SoCs (System on a Chip) do not have a CAN controller, but it can be added using USB or CAN adapters. Thus we require an MCP2515 module which is a CAN bus board module that uses CAN interface of raspberry pi and convert it into a CAN interface. Thus we added mcp251x to autoload the CAN module.
+This section has not been verified yet. We have to verify whether the CAN bus is established by connecting it with a CAN device or establishing CAN communication between two raspberry pi's. The Raspberry Pi does not have an inherent CAN support, due to the Raspberry Pi’s Broadcom SoCs (System on a Chip) do not have a CAN controller, but it can be added using USB or CAN adapters. Thus we require an MCP2515 module which is a CAN bus board module that uses CAN interface of raspberry pi and convert it into a CAN interface. Thus we added mcp251x to autoload the CAN module.
 1.To verify the CAN bus is established, we need to check the following commands modprobe mcp251x 
 2. Setting the baudrate: ip link set can0 up type can bitrate 125000
 3. Once the driver is installed and the bitrate is set, the CAN interface can be started by giving the following command: ifconfig can0 up
