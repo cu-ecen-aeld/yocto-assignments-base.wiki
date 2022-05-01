@@ -28,6 +28,7 @@ Alternatively, we can scan, pair, connect and remove the Bluetooth devices by th
 4. remove <MAC ADDRESS> - To remove a paired a device from the Bluetooth 
 5. trust <MAC ADDRESS> - To trust the paired device to connect easily in the future, 
 6. info <MAC ADDRESS> - To get the info of the paired device, info 4C:4F:EE:EC: B5:82
+
 ![bluetooth_pair_connect](https://user-images.githubusercontent.com/89858015/166157074-4c8b59b1-e134-4f77-92ad-c070e7b39307.jpg)
 ![BluetoothRemove](https://user-images.githubusercontent.com/89858015/166157085-00dc3dc2-a009-4857-8f1a-b722e12cddbb.jpg)
 ![info trust](https://user-images.githubusercontent.com/89858015/166157096-0f902f3a-64c5-413a-91b8-f144ca6c88a1.jpg)
