@@ -21,7 +21,7 @@ Make the changes in image. Following configurations are verified for Raspberry-p
 
 ## Verification: <br>
 ### Gdb
-1) After booting, we will run an executable that has a segfault issue and the other code without a segfault issue. Do to the executable directory and type gdb <executable name>. You can give ‘r’ for run command and bt for backtrace. The below image is a segfault program where the IP address is not provided with a client which resulted in a segfault.
+1) After booting, we will run an executable that has a segfault issue and the other code without a segfault issue. Do to the executable directory and type gdb <executable name>. You can give ```r``` for run command and bt for backtrace. The below image is a segfault program where the IP address is not provided with a client which resulted in a segfault.
 ![gdbsupportsegfault](https://user-images.githubusercontent.com/89858015/166079952-e3bf1861-ac01-469c-ba5f-d742910a915f.jpg)
 
 2) In the second image, the code does not have a segfault issue. 
@@ -29,22 +29,22 @@ Make the changes in image. Following configurations are verified for Raspberry-p
 
 ### RemoteGdb
 1) The remote gdb support is verified using two raspberry pi. One acting as the target and the other one acting as a host. In the target Rpi with Ip address 10.0.0.35, the executable is run through gdbserver with the following command.
-gdbserver :PORTNUMBER "executable path"
+```gdbserver :PORTNUMBER "executable path"```
 In the image, the command given is
-gdbserver :1234 /usr/bin/client where 1234 is the port number 
+```gdbserver :1234 /usr/bin/client``` where 1234 is the port number 
 
 ![remotegdbclienttarget](https://user-images.githubusercontent.com/89858015/166081103-17454c9a-bf37-4996-823f-d8668b76580c.jpg)
 
 2) From host Rpi we will debug an application in the target raspberry pi. We need to enter gdb mode in host Rpi. As you can see in the below image, the host Rpi (10.0.0.38) is connected to target Rpi(10.0.0.38) by the command 
-(target remote <hostRpi IP address:PORTNUMBER>.
+```target remote <hostRpi IP address:PORTNUMBER>```.
 In this example the command given is
-target remote 10.0.0.35:1234 
+```target remote 10.0.0.35:1234```
 
 3) The required object files are read from the target Rpi. We have to give run and continue commands to debug the target application
 ![remotegdbclienthost](https://user-images.githubusercontent.com/89858015/166081263-4ddddcf1-7a22-4554-8061-1e7a9ff0e9a9.jpg)
 
 ### Valgrind
-1) After bootup of Rpi, the valgrind functionality can be checked by giving the following command valgrind --leak-check=full -v "executable path". In the following image, I have tested the client application through Valgrind.
+1) After bootup of Rpi, the valgrind functionality can be checked by giving the following command ```valgrind --leak-check=full -v "executable path"```. In the following image, I have tested the client application through Valgrind.
 ![valgrind1](https://user-images.githubusercontent.com/89858015/166081272-d7b8c362-4345-4b7f-9bcc-3168e244c86a.jpg)
 
 2) The memory leak information is provided at the end
