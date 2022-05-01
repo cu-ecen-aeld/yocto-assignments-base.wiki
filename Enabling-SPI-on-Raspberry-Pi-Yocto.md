@@ -4,7 +4,7 @@
 As per the wiki page for yocto, the SPI protocol support was not available for the yocto build. As SPI is one of the important protocols used for communication between two different devices, students can build their user application code that establishes communication between two SPI devices.<br>
 
  * Implementation: <br>
-Please refer Pull Request: [here](https://github.com/cu-ecen-aeld/yocto-assignments-base/pull/6)
+Please refer Pull Request: [here](https://github.com/cu-ecen-aeld/yocto-assignments-base/pull/6) <br>
 Following configurations are verified for Raspberry-pi 3b+
 1) To enable SPI module, in the image,add ```ENABLE_SPI_BUS = 1``` or the local.conf can also be modified
 2) To autoload the SPI module,add ```KERNEL_MODULE_AUTOLOAD:rpi += spidev```
