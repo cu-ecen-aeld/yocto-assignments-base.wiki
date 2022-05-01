@@ -5,7 +5,7 @@ As per the wiki page for yocto, the CAN protocol support was not available for t
 The changes can be made in build.sh which can be found [here](https://github.com/cu-ecen-aeld/final-project-shreyan-collab/blob/main/build.sh)
 
 ## Implementation:
-In the core-image-aesd.bb file, the following image should be included<br>
+The following lined can be included in the image or build.sh file<br>
 1) To enable CAN module, add,```ENABLE_CAN = 1``` or the local.conf can also be modified
 2) To autoload the CAN module, add, ```KERNEL_MODULE_AUTOLOAD:rpi += mcp251x flexcan```
 3) To add CAN tools support, ```IMAGE_INSTALL:append = can-utils iproute2```
@@ -20,7 +20,7 @@ After booting, the following commands can verify whether the CAN  module is inst
 
 ## Future Work / Next steps 
 ### Verfication
-This section has not been tested / verified yet. We have to verify whether the CAN bus is established by connecting it with a CAN device or establishing CAN communication between two raspberry pi's. The Raspberry Pi does not have an inherent CAN support, due to the Raspberry Pi’s Broadcom SoCs (System on a Chip) do not have a CAN controller, but it can be added using USB or CAN adapters. Thus we require an MCP2515 module which is a CAN bus board module that uses CAN interface of raspberry pi and convert it into a CAN interface. Thus we added mcp251x to autoload the CAN module.<br>
+This section has not been tested/verified yet. We have to verify whether the CAN bus is established by connecting it with a CAN device or establishing CAN communication between two raspberry pi's. The Raspberry Pi does not have an inherent CAN support, due to the Raspberry Pi’s Broadcom SoCs (System on a Chip) do not have a CAN controller, but it can be added using USB or CAN adapters. Thus we require an MCP2515 module which is a CAN bus board module that uses CAN interface of raspberry pi and convert it into a CAN interface. Thus we added mcp251x to autoload the CAN module.<br>
 
 1.To verify the CAN bus is established, we need to check the following commands ```modprobe mcp251x``` <br>
 2. Setting the baudrate: ```ip link set can0 up type can bitrate 125000``` <br>
