@@ -5,7 +5,7 @@ As per the wiki page for yocto, the CAN protocol support was not available for t
 The changes can be made in build.sh which can be found [here](https://github.com/cu-ecen-aeld/final-project-shreyan-collab/blob/main/build.sh)
 
 ## Implementation:
-The following lined can be included in the image or build.sh file<br>
+The following lines can be included in the image or build.sh file<br>
 1) To enable CAN module, add,```ENABLE_CAN = 1``` or the local.conf can also be modified
 2) To autoload the CAN module, add, ```KERNEL_MODULE_AUTOLOAD:rpi += mcp251x flexcan```
 3) To add CAN tools support, ```IMAGE_INSTALL:append = can-utils iproute2```
