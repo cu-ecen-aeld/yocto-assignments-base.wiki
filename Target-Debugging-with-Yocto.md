@@ -5,7 +5,7 @@ While I was implementing the socket application, I ran in to segfault issue. As 
 ## Implementation: <br>
 The changes can be made in build.sh which can be found [here](https://github.com/cu-ecen-aeld/final-project-shreyan-collab/blob/main/build.sh) and tested with raspberry pi 3b+<br>
 ### Gdb
-The following line are added in local.conf file<br>
+The following lines are added in local.conf file<br>
 1) To add gdb in the image, ```IMAGE_INSTALL:append = gdb```
 2) To add debug tools support in the yocto build, ```IMAGE_FEATURES += tools-debug```
 3) Now run build.sh to add the gdb support
