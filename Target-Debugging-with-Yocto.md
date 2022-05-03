@@ -3,8 +3,8 @@
 While I was implementing the socket application, I ran in to segfault issue. As per the wiki page, there was no gdb support added to the yocto build. For projects involving socket communication, linked lists and other data structures, there are good chances students will run into a segmentation fault.<br>
 
 ## Implementation: <br>
-The changes can be made in build.sh which can be found [here] and tested with raspberry pi 3b+(https://github.com/cu-ecen-aeld/final-project-shreyan-collab/blob/main/build.sh)
-aesd-assignments/images/core-image-aesd.bb)<br>
+The changes can be made in build.sh which can be found [here](https://github.com/cu-ecen-aeld/final-project-shreyan-collab/blob/main/build.sh)
+aesd-assignments/images/core-image-aesd.bb) and tested with raspberry pi 3b+<br>
 ### Gdb
 Make the changes in image. Following configurations are verified for Raspberry-pi 3b+<br>
 1) To add gdb in the image, ```IMAGE_INSTALL:append = gdb```
