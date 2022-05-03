@@ -5,7 +5,7 @@ In this module, we will see the changes needed in the yocto configuration file t
 The changes can be made in build.sh which can be found [here](https://github.com/cu-ecen-aeld/final-project-shreyan-collab/blob/main/build.sh)
 
 ## Implementation
-The following commands are added in the build.sh or in the core image aesd file
+The following commands are added in the local.conf file
 1) To add the bluetooth support add,```DISTRO_FEATURES:append = bluetooth``` <br>
 2) To add the bluez linux blueooth stack(bluez5) and initiate a file transfer(obextftp), ```IMAGE_INSTALL:append = bluez5 obexftp``` <br>
 3) Now we can run ./build.sh to add the Bluetooth support <br>
