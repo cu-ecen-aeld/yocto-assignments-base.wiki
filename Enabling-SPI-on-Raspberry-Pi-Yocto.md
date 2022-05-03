@@ -25,7 +25,7 @@ After booting, the following commands can verify whether the SPI module is insta
 ![SPI](https://user-images.githubusercontent.com/89858015/166079180-279028d5-61fa-4910-a936-03bb6790b72e.jpg)
 
 Running loopback test to verify the SPI functionality. The MOSI and MISO (GPIO 10 and GPIO 9 pins) in raspberry pi 3b+ is connected. The loopback test will send a string from MOSI pins and MISO will echo the same data sent by MOSI pin.
-1) In the first command the pin was not interconnected, we cannot get receive data sent by MOSI pin in MISO
+1) In the first command the pin was not interconnected,  RX response of spidevtest -v that all zeros are returned...
 2) In the second command, the pin was connected, we can get  receive data sent by MOSI pin in MISO
 
 ![spiloopbacktest](https://user-images.githubusercontent.com/89858015/166079240-315b9678-8f10-49f1-97be-72dc8b451055.jpg)
