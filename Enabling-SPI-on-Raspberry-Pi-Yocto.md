@@ -6,7 +6,7 @@ As per the wiki page for yocto, the SPI protocol support was not available for t
 ### Implementation: <br>
 Please refer Pull Request: [here](https://github.com/cu-ecen-aeld/yocto-assignments-base/pull/6) <br>
 Following configurations are verified for Raspberry-pi 3b+ <br>
-1) To enable SPI module, in the image,add ```ENABLE_SPI_BUS = 1``` or the local.conf can also be modified
+1) To enable SPI module, add ```ENABLE_SPI_BUS = 1``` or the local.conf can also be modified
 2) To autoload the SPI module,add ```KERNEL_MODULE_AUTOLOAD:rpi += spidev```
 3) To add spi tools support,```IMAGE_INSTALL:append = spi-tools```. 
 4) Checking whether the spi module and autoload the spi module, use the following checks available in the above pull request or see the build.sh
