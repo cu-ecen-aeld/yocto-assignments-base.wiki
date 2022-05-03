@@ -14,19 +14,19 @@ Following configurations are verified for Raspberry-pi 3b+ <br>
 6) The relevant spi package with the loopback code can be found [here](https://github.com/cu-ecen-aeld/Finalproject-Shreyan-Bala-shared). The recipe for the SPI test application code can be found under meta-spi layer [here](https://github.com/cu-ecen-aeld/final-project-shreyan-collab) or in the pull request above. 
 7) We need to modify the bb file to install the executable in the yocto build. The bb file modification can be found in the links shared above
 8) After creating the spi package,in the image add, ```CORE_IMAGE_EXTRA_INSTALL += spi-config``` to include the package. 
-9) Now run build.sh tom include the SPI support
+9) Now run build.sh to include the SPI support
 
-### Verification: <br>
-After booting, the following commands can verify whether the SPI module is installed properly <br>
-1) ```lsmod | grep spi``` <br>
-2) To access SPI interfaces from user space, the kernel provides us entry points as special files in /dev. This requires the loading of the following module. ```modprobe spidev``` <br>
-3) The /dev/spidev0.0 interface can be queried by the following command ```spi-config -d /dev/spidev0.0 -q``` <br>
+### Verification:
+After booting, the following commands can verify whether the SPI module is installed properly
+1. ```lsmod | grep spi```
+2. To access SPI interfaces from user space, the kernel provides us entry points as special files in /dev. This requires the loading of the following module. ```modprobe spidev```
+3. The /dev/spidev0.0 interface can be queried by the following command ```spi-config -d /dev/spidev0.0 -q```
 
 ![SPI](https://user-images.githubusercontent.com/89858015/166079180-279028d5-61fa-4910-a936-03bb6790b72e.jpg)
 
-Running loopback test to verify the SPI functionality. The MOSI and MISO (GPIO 10 and GPIO 9 pins) in raspberry pi 3b+ is connected. The loopback test will send a string from MOSI pins and MISO will echo the same data sent by MOSI pin.
-1) In the first command, the MOSI and MISO pins were not interconnected,  TX sends a string and RX response of spidevtest -v returned all zeroes
-2) In the second command, the MOSI and MISO pins are interconnected, and both the RX and TX response of spidevtest -v matches. 
+Running loopback test to verify the SPI functionality. The MOSI and MISO (GPIO 10 and GPIO 9 pins) in raspberry pi 3b+ are connected. The loopback test will send a string from MOSI pins and MISO will echo the same data sent by MOSI pin.
+1. In the first command, the MOSI and MISO pins were not interconnected,  TX sends a string and RX response of spidevtest -v returned all zeroes
+2. In the second command, the MOSI and MISO pins are interconnected, and both the RX and TX response of spidevtest -v matches. 
 
 ![spiloopbacktest](https://user-images.githubusercontent.com/89858015/166079240-315b9678-8f10-49f1-97be-72dc8b451055.jpg)
 
@@ -34,6 +34,3 @@ Running loopback test to verify the SPI functionality. The MOSI and MISO (GPIO 1
 https://www.rpsys.net/yocto-docs/dev-manual/dev-manual-common-tasks.html<br>
 https://www.yoctoproject.org/pipermail/yocto/2015-December/027653.html<br>
 https://www.sigmdel.ca/michel/ha/rpi/spi_on_pi_en.html<br>
-
-
-
