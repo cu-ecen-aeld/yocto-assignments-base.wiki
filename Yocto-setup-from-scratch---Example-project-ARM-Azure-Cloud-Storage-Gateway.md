@@ -49,7 +49,7 @@ Below are the modifications made into meta-ti layer to add a custom platform
 1) meta-ti layer was designed for TI EVM board.
 2) It has various other components, such as LCD etc. which are not relevant for the project.
 
-#Couple of important changes
+# Couple of important changes
 1) The yocto build system is not appending device tree at the end of uIMage. Below were the changes need in in linux recipe to add devicetree along with uImage
 
 <br>
