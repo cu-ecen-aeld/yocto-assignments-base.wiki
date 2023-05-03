@@ -66,6 +66,21 @@ uboot_prep_kimage:append () {
 }
 
 ```
+<br>
+2.  If uImage is the desired output, please customize below variables to match your board
+
+```c
+
+UBOOT_ENTRYPOINT = "0xc0008000"
+UBOOT_LOADADDRESS = "0xc0008000"
+UIMAGE_LOADADDR = "0xc0008000"
+KERNEL_IMAGE_COMPRESSION = ""
+KERNEL_COMPRESSION_LEVEL = "0"
+
+KERNEL_IMAGETYPES = "zImage uImage"
+KERNEL_CLASSES += "kernel-uimage"
+
+```
 
  
 
