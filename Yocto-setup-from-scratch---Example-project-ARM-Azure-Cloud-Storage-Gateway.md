@@ -82,6 +82,12 @@ KERNEL_CLASSES += "kernel-uimage"
 
 ```
 
+# Relevant pages
+1) Detailed video: Please refer: https://user-images.githubusercontent.com/111943882/235355265-93f321fa-97fc-4f9b-8c9d-72c79401cb62.mp4
+2) The project overview: Please refer: https://github.com/cu-ecen-aeld/final-project-sujoyray-ucolorado/wiki/ARM-Azure-Cloud-Storage-Gateway
+3) Full implementation: https://github.com/sujoyray-ucolorado/final_project_AM1808_yocto 
+
+
  
 
 
