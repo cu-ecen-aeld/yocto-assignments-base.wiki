@@ -33,9 +33,7 @@ Below are the steps one can follow:
 Below are the modifications made into meta-ti layer to add a custom platform
 
 1) Under the conf/machine folder, following file was added 
-/meta-ti-bsp/conf/machine/include/omapl138_aesd_proj.inc
-
-The above file has been referred by various conf files.
+/meta-ti-bsp/conf/machine/include/omapl138_aesd_proj.inc This file has been referred by various conf files.
 
 2) The actual configuration file has been added under conf/machine 
 /meta-ti-bsp/conf/machine/omapl138-aesd_proj.conf
@@ -47,6 +45,27 @@ The above file has been referred by various conf files.
 /meta-ti-bsp/recipes-bsp/u-boot/uboot-aesd-proj_git.bb
 
 
+# Why it has been done this way?
+1) meta-ti layer was designed for TI EVM board.
+2) It has various other components, such as LCD etc. which are not relevant for the project.
+
+#Couple of important changes
+1) The yocto build system is not appending device tree at the end of uIMage. Below were the changes need in in linux recipe to add devicetree along with uImage
+
+<br>
+
+```c
+
+uboot_prep_kimage:append () {
+    # This function is defined in kernel-devicetree.class
+    dtb_file=`get_real_dtb_path_in_kernel "${KERNEL_DEVICETREE}"`
+
+    mv linux.bin linux-orig.bin
+    cat linux-orig.bin "${dtb_file}" > linux+dtb.bin
+    ln -s linux+dtb.bin linux.bin
+}
+
+```
 
  
 
