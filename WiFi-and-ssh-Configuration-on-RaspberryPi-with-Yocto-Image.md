@@ -4,7 +4,12 @@
 
 # Implementation Steps
 ## The below are some includes in your build script in order to enable WiFi
-1. WiFi is region specific 
+WiFi is region specific and therefore it is advisable to add the country to the build. This will enable your country specific specifications for WiFi. In your core-image.bb make sure to include the following:
+1. The below code will add region specification database to your build
+`IMAGE_INSTALL:append = " wireless-regdb-static"`
+
+2. The below code will set United States as the build country. You can set the code to any country as you desired based on the ISO2A Country code
+`WIRELESS_REGDOM = "US"`
 
 ## The bellow are steps to connect to a network
 1. Make the default configuration for Yocto image for raspberrypi3 .
