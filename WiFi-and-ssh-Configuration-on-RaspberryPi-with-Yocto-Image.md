@@ -3,7 +3,10 @@
 * A working example for Raspberry Pi can be found at this [pull request](https://github.com/cu-ecen-5013/yocto-assignments-base/pull/2)
 
 # Implementation Steps
+## The below are some includes in your build script in order to enable WiFi
+1. WiFi is region specific 
 
+## The bellow are steps to connect to a network
 1. Make the default configuration for Yocto image for raspberrypi3 .
 
 2. Modify build.sh script to add wpa_supplicant and other required packages for Wifi and ssh. 
