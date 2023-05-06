@@ -3,7 +3,7 @@
 * A working example for Raspberry Pi can be found at this [pull request](https://github.com/cu-ecen-5013/yocto-assignments-base/pull/2)
 
 # Implementation Steps
-## The below are some includes in your build script in order to enable WiFi
+## Add Wifi Region
 WiFi is region specific and therefore it is advisable to add the country to the build. This will enable your country specific specifications for WiFi. In your core-image.bb make sure to include the following:
 1. The below code will add region specification database to your build
 `IMAGE_INSTALL:append = " wireless-regdb-static"`
