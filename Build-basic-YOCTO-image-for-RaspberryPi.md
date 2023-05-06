@@ -63,6 +63,9 @@ Once execution completes without any issue, it will create an image at build/tmp
 
 9. Flash this image on SD card and bring up RaspberryPi with the image flashed on SD card.
 
+Use any imager software for this. Example:[Raspberry Pi Imager](https://www.raspberrypi.com/software/)
+You may also use the `dd` command.
+
 # Output
 
 ![RPi booting with Yocto Image](https://github.com/swatikadivar/yocto-assignments-base/blob/master/Output_screenshots/rpi_booting.jpeg)
