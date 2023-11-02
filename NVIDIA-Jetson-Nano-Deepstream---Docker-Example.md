@@ -89,12 +89,9 @@ Then `systemctl restart docker` to pick up the change.
 
 TODO: This step should be moved into your yocto customizations to avoid the need to modify at runtime.
 
-
-"default-runtime" : "nvidia"
-
 ## Building and Running
 
-Next, clone [this repository](https://github.com/cu-ecen-aeld/deepstream-nvdsanalytics-docker)
+Next, clone [this repository](https://github.com/cu-ecen-aeld/deepstream-nvdsanalytics-docker) on the target
 ```
 git clone https://github.com/cu-ecen-aeld/deepstream-nvdsanalytics-docker.git
 ```
@@ -137,4 +134,6 @@ Containing annotations for detected people and line crossing counts.
 
 * You can customize the input video used by overwriting the video at `data-default/input/video.mp4`
 * You can customize the location of lines for annotation by modifying [add link]
-* You can customize the actions firmware takes on detection by modifying the associated source fies in the `src` directory and rebuilding/running the container.
+* You can customize the actions firmware takes on detection by modifying the associated source files in the `src` directory and rebuilding/running the container.
+* You can modify the example to use a camera input instead of an input video
+* You can modify the example to use an RTSP output stream instead of writing an output video.
