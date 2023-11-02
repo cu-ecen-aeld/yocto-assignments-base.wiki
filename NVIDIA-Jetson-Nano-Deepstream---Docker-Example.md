@@ -24,8 +24,8 @@ We’ll use the [tegra-demo-distro](https://github.com/OE4T/tegra-demo-distro) r
 Refer to the instructions in the README at tegra-demo-distro for getting started, but the basic steps are:
 ```
 git clone git@github.com:cu-ecen-aeld/tegra-demo-distro.git
-git checkout –track origin/dunfell+deepstream-docker
-source setup-env –machine jetson-nano-2gb-devkit
+git checkout --track origin/dunfell+deepstream-docker
+source setup-env --machine jetson-nano-2gb-devkit
 ```
 
 ### Customizing the image
