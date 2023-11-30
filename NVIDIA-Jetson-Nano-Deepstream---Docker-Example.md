@@ -35,7 +35,7 @@ To support compiling from within the docker container on target, you’ll need t
 echo  'IMAGE_INSTALL_append = " cuda-cudart-dev git" ' >> conf/local.conf
 ```
 
-Note the '_' here after 'IMAGE_INSTALL' instead of ':'.  When using the dunfell branch, you need to use a '_' separator for overrides where you would use a ':' in kirkstone as used in assignments.
+Note the underscore `'_'` here after 'IMAGE_INSTALL' instead of `':'`.  When using the dunfell branch, you need to use an underscore `'_'` separator for overrides where you would use a `':'` in kirkstone or later branches as used in assignments.
 
 TODO: These files should be added into a custom image specific to your project.
 
