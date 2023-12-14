@@ -66,9 +66,13 @@ If done properly, with some luck, and ensuring your layer’s BBFILE_PRIORITY is
 To add python dependencies for your applications you can go with either again looking at the requirements and toml file for your python application and extracting it’s dependencies and versions from there, or the fastest way, installing the application locally and pip freezing it to get the exact list! To do the later simply setup a virtual environment with the version of python and pip of your recipe that you just created, then pip install theApplication, assuming it installs and builds all the dependencies, you can now do pip freeze theApplication and it lists everything just installed and their version, the more complex the application, the longer the list… It’ll look like this
 
 `pythonPack0==1.0.0`
+
 `pythonPack1==1.2.0`
+
 `…`
+
 `pythonPack20==6.4.0`
+
 
 Now that you have the list you can create python recipes for each package to complete Exodia!!! ( I mean your applications dependencies to add when making the DEPENDS += “x x1” for your application’s bb file) 
 
