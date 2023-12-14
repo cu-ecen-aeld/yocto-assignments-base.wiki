@@ -10,11 +10,17 @@ _bitbake create-layer ../meta-application_
 This creates the following folder structure…
 
 `meta-application`
+
 	`conf`
+
 		`Layer.conf`
+
 	`README`
+
 	`recipes-example`
+
 		`example`
+
 			`Example_0.1.bb`
 
 
@@ -38,13 +44,21 @@ However this will not always be the case and sometimes you will need to revert t
 Assuming you find a python3_3.x.x.bb and it’s patch files for your applications, you then need to create your recipes-python directory to hold your recipes. For python3 you will then add a python3 directory which will contain the .bb and patch files copied. Looking like the tree below
 
 `meta-application`
+
 	`Recipes-python`
+
 		`Python3`
+
 			`Python3_3.x.x.bb`
+
 			`Python3`
+
 				`0001_x_x.patch`
+
 				`…`
+
 				`0021_x_x.patch`
+
 	
 If done properly, with some luck, and ensuring your layer’s BBFILE_PRIORITY is higher then other python3.bb’s in your layer.conf file, this will hopefully allow your python version to be the one you specified here in your image. If it does not compile it would be worth trying downgrading yocto revisions to maybe get more of pythons dependencies in line otherwise my advice is one by one fix or remove the recipes it complains about when bitbaking with your python3 version. Being an optimist though I’m sure you now are able to use your new version of python3 and now you just need to add the dependencies!
 
