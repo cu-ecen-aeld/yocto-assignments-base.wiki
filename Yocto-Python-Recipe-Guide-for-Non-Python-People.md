@@ -78,7 +78,7 @@ Now that you have the list you can create python recipes for each package to com
 
 I found a few methods to go about this but all of them will require some leg work and elbow grease. The first and my personal favorite way to get these packages is via an already made openembedded or poky pythonPackage.bb file of the version you need. If a bb file and recipe are made for you, I would say that is more development time for you on the application, so skip the leg work and you can just add the layer and add that package to your depends and you are done! If this is not the case, then you must create a recipe/bb for the package_version you need. A good starting point is using a tool called pipoe. This is installed with
 
-_ pip install pipoe _
+_pip install pipoe_
 
 And can be used to attempt to automate the creation of python package bb files! Running
 
