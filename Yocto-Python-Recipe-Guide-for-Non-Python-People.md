@@ -90,13 +90,19 @@ Will create something like the example below…
 `python3-frozendict_2.3.10.bb`
 
 `SUMMARY = "A simple immutable dictionary"`
+
 `HOMEPAGE = "https://github.com/Marco-Sulla/python-frozendict"`
+
 `AUTHOR = "Marco Sulla <marcosullaroma@gmail.com>"`
+
 `LICENSE = "LGPL-3.0"`
+
 `LIC_FILES_CHKSUM = "file://LICENSE.txt;md5=3000208d539ec061b899bce1d9ce9404"`
 
 `SRC_URI = "https://files.pythonhosted.org/packages/c8/0b/5892fa56dca4a3f133f317f5e1e59d99916d649b4d47b7408bae7ac26b1a/frozendict-2.3.10.tar.gz"`
+
 `SRC_URI[md5sum] = "14b5ebac02d85261315668ffcd24b21a"`
+
 `SRC_URI[sha256sum] = "aadc83510ce82751a0bb3575231f778bc37cbb373f5f05a52b888e26cbb92f79"`
 
 `S = "${WORKDIR}/frozendict-2.3.10"`
@@ -116,13 +122,16 @@ With a lot of time under my belt now working with these I have a few option I wo
 
 `Python3-flask-assets_2.1.0.bb`
 
-`SUMMARY = "Flask webassets integration."__`
+`SUMMARY = "Flask webassets integration."`
+
 `HOMEPAGE = "http://flask-assets.readthedocs.org/en/latest/"`
 
 `PYPI_PACKAGE = "Flask-Assets"`
 
 `LICENSE = "BSD-3-Clause"`
+
 `LIC_FILES_CHKSUM = "file://LICENSE;md5=2c0c455026ee819a9365678bea8b2c82"`
+
 `SRC_URI[sha256sum] = "f84d6532ffe59c9ff352885e8740ff4da25c0bcfacd805f0a806815e44354813"`
 
 `inherit pypi setuptools3`
@@ -132,15 +141,21 @@ With a lot of time under my belt now working with these I have a few option I wo
 This package is installed via the PYPI_PACKAGE line and checked against the sha256 and then it also now inherits pypi. Pretty straightforward updates, but this is a good more modern way to install and build a python package via a bb, however sometimes setuptools3 does not properly build newer or very specific python packages. This shows in the form of the compile step failing for a package. If you see this then some further intervention will be requires in the tools inherited to build the application. In the next example the python package required a build tool called python_hatchling.
 
 `SUMMARY = "Low-level CFFI bindings for Argon2"`
+
 `HOMEPAGE = "https://github.com/hynek/argon2-cffi-bindings"`
+
 `AUTHOR = "Hynek Schlawack <hs@ox.cx>"`
+
 `LICENSE = "CLOSED"`
+
 `#LIC_FILES_CHKSUM = "file://LICENSE;md5=4642dfcbd13c1cc49e9f99df9de51ba1"`
 
 `inherit python_hatchling pypi`
 
 `PYPI_PACKAGE = “argon2-cffi-bindings”`
+
 `SRC_URI += "file://0001-Ensure1-it-compiles-for-non-x86.patch"`
+
 `SRC_URI[sha256sum] = "bb89ceffa6c791807d1305ceb77dbfacc5aa499891d2c55661c6459651fc39e3"`
 
 `S = "${WORKDIR}/argon2-cffi-bindings-21.2.0"`
