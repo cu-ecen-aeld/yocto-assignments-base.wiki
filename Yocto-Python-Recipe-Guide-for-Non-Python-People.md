@@ -169,7 +169,7 @@ This package is installed via the PYPI_PACKAGE line and checked against the sha2
 
 This package required this specific inherited builder and a patch to allow proper compiling for a non x86 system, but it did get built and it works. With my low understanding of the specifics of python package building, I can’t tell you which inherits are specifically needed for every package although I’m sure someone with more python knowledge would know, here is a short list of the inherits that I found to work on all of the package combinations that could work with various different packages.
 
-**setuptools3, python_hatchling, python_poetry_core , and python_setuptools_build_meta **
+**setuptools3, python_hatchling, python_poetry_core , and python_setuptools_build_meta**
 
 If none of these allow the package to compile, then some manual patching of the recipe may be required, with the easiest way to do that being devtool modify recipename.
 
