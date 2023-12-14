@@ -1,6 +1,6 @@
 # This is a guide to creating an entire custom meta-pythonapplication layer for a yocto nanbield distribution!
 
-By Nicholas Buckley 12/13/2023
+By Nicholas Buckley 12/13/2023 [Original Document Link](https://docs.google.com/document/d/1ShCqxrXa6oO7o3NcHN6yOJXqRIUkVFs1nddpHBEgjZ0/edit?usp=sharing)
 
 ## Layer Creation
 Start with creating your top level meta layer! This layer will hold at minimum a recipe for your application and the recipes for your python application dependencies. After sourcing your environment, now in your newly created build environment. You can now use the following command to create your application layer.
