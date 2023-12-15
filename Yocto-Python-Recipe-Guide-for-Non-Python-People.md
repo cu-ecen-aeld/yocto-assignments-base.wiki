@@ -7,23 +7,19 @@ By Nicholas Buckley 12/13/2023 [Original Document Link](https://docs.google.com/
 ## Layer Creation
 Start with creating your top level meta layer! This layer will hold at minimum a recipe for your application and the recipes for your python application dependencies. After sourcing your environment, now in your newly created build environment. You can now use the following command to create your application layer.
 
-_bitbake create-layer ../meta-application_
+`bitbake create-layer ../meta-application`
 
 This creates the following folder structure…
 
-`meta-application`
-
-	`conf`
-
-		`Layer.conf`
-
-	`README`
-
-	`recipes-example`
-
-		`example`
-
-			`Example_0.1.bb`
+```
+meta-application
+	conf
+		Layer.conf
+	README
+	recipes-example
+		example
+			Example_0.1.bb
+```
 
 
 So now we have a layer where we can add the application recipes and the python recipes. This is where things can get time consuming, but with a little prep you can make this as painless as possible.
@@ -35,7 +31,7 @@ Starting with the most important dependency, python version!
 
 Due to the continuous “upgrades” made by python many many functions change syntax and depreciate older use of them when changing python revisions. This means python applications, if not constantly updated, will likely only function on a subset of versions. So it is key to make sure your python recipe is in line with your python applications requirements. For open source applications this can normally be found in a requirements, the readme, or in the toml requirements file. Let's say we wanted to add the well known scipy application. In the toml file it looks to currently support 3.10 - 3.13 shown [here](https://github.com/scipy/scipy/blob/main/pyproject.toml). This means we will need a python3 recipe that provides a version in that range. Luckily poky/meta/recipes-devtools/ provides a recipe for python3, at the time of writing this version is 3.11.6, within the application range! So when you are creating your bb for scipy all you would need to do is add 
 ```
-DEPENDS += “python3 python3-core”
+DEPENDS += "python3 python3-core"
 ```
 And you will meet the requirements! 
 
@@ -70,7 +66,11 @@ pythonPack20==6.4.0
 
 Now that you have the list you can create python recipes for each package to complete Exodia!!! ( I mean your applications dependencies to add when making the `DEPENDS += "x x1"` for your application’s bb file) 
 
-I found a few methods to go about this but all of them will require some leg work and elbow grease. The first and my personal favorite way to get these packages is via an already made openembedded or poky pythonPackage.bb file of the version you need. If a bb file and recipe are made for you, I would say that is more development time for you on the application, so skip the leg work and you can just add the layer and add that package to your depends and you are done! If this is not the case, then you must create a recipe/bb for the package_version you need. A good starting point is using a tool called pipoe. This is installed with
+I found a few methods to go about this but all of them will require some leg work and elbow grease. The first and my personal favorite way to get these packages is via an already made openembedded or poky pythonPackage.bb file of the version you need.  Use the [yocto layer search](https://layers.openembedded.org/layerindex/branch/master/recipes/) to search for recipes. If a bb file and recipe are made for you, I would say that is more development time for you on the application, so skip the leg work and you can just add the layer and add that package to your depends and you are done! 
+
+### Using pipoe
+
+If you are unable to find an existing recipe for a package, then you must create a recipe/bb for the package_version you need. A good starting point is using a tool called pipoe. This is installed with
 
 `pip install pipoe`
 
@@ -102,7 +102,7 @@ Going through this bb though there is a subtle error in syntax that could cause 
 
 The other issues I’ve experienced are license and wheel building issues. For licensing issues, indicated by the packaging step failing on the bitbake, for a quick fix set the license to CLOSED and remove the license checksum, for the real fix you must match the license path, checksum, and license title in the package. This is easier said than done but doable if you look in your build/tmp/work/path/to/package/ then you can collect the information to update the bb with. Now for the biggy, wheel building//compiling issues.
 
-With a lot of time under my belt now working with these I have a few option I would point to for varies python packages. First ensure your SRC_URI and sha’s are correct, this information can be found on pypi under releases and download files (view hashes). If these are correct and still not working attempt to use the setuptools3 inherit with the pypi package finder instead of using SRC_URI, an example of this type of package is below...
+With a lot of time under my belt now working with these I have a few options I would point to for varies python packages. First ensure your `SRC_URI` and sha’s are correct, this information can be found on pypi under releases and download files (view hashes). If these are correct and still not working attempt to use the setuptools3 inherit with the pypi package finder instead of using `SRC_URI`, an example of this type of package is below...
 
 ```
 Python3-flask-assets_2.1.0.bb
@@ -118,7 +118,7 @@ inherit pypi setuptools3
 RDEPENDS:${PN} = "python3-webassets"
 ```
 
-This package is installed via the PYPI_PACKAGE line and checked against the sha256 and then it also now inherits pypi. Pretty straightforward updates, but this is a good more modern way to install and build a python package via a bb, however sometimes setuptools3 does not properly build newer or very specific python packages. This shows in the form of the compile step failing for a package. If you see this then some further intervention will be requires in the tools inherited to build the application. In the next example the python package required a build tool called python_hatchling.
+This package is installed via the `PYPI_PACKAGE` line and checked against the sha256 and then it also now inherits pypi. Pretty straightforward updates, but this is a good more modern way to install and build a python package via a bb, however sometimes setuptools3 does not properly build newer or very specific python packages. This shows in the form of the compile step failing for a package. If you see this then some further intervention will be requires in the tools inherited to build the application. In the next example the python package required a build tool called python_hatchling.
 
 ```
 SUMMARY = "Low-level CFFI bindings for Argon2"
