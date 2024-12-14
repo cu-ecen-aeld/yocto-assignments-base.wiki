@@ -8,6 +8,20 @@ This page helps you integrate a GPIO Device Driver using syscalls into your Yoct
 4. [Unload script for driver](https://github.com/MaanasMDK/RPI_GPIO_Driver/blob/master/Linux/Device_Driver/GPIO-in-Linux-Device-Driver/aesdgpio_unload)
 5. [Recipe for GPIO driver](https://github.com/cu-ecen-aeld/final-project-MaanasMDK/blob/main/meta-aesd/recipes-gpio/gpio/gpio_git.bb)
 
+# Finding the GPIO to Use
+
+The following steps rely on knowing which GPIO you want to use and how the kernel refers to the GPIO.  To do this, it may be helpful to probe `/sys/kernel/debug/gpio` on target:
+
+![image](https://github.com/user-attachments/assets/c7a738a3-7687-4b89-80c3-bdddcf0de8d5)
+
+The GPIO number used in the following steps is found in the leftmost column; for example, `gpio-514` corresponds to GPIO number 514 in the kernel.  Once a pin is in use in the kernel, it is assigned a name that is visible here (like `RGB_R` on `gpio-514` or `ID_SDA` on `gpio-512`).  Pins that already have a name that isn't `GPIOx` may have reserved usage or be inaccessible for external connections.
+
+It may be helpful to build a test driver that simply toggles the pin to perform some trial-and-error to determine which pin you want to use.  It may be helpful to parameterize a test kernel module to test multiple pins quickly; this can be done with [module parameters](https://embetronicx.com/tutorials/linux/device-drivers/linux-device-driver-tutorial-part-3-passing-arguments-to-device-driver/#module_param).  Alternatively, depending on the version of the kernel, the `sysfs` interface may be supported to manipulate pins:
+
+![image](https://github.com/user-attachments/assets/ccc2a93d-065a-480f-b056-659d01bd570d)
+
+The above image shows toggling GPIO 517 using the `sysfs` interface, which may provide faster testing iteration than writing a test kernel module.
+
 # Steps to setup the driver repository
 1. Fork from the driver repository from [here](https://github.com/Embetronicx/Tutorials/tree/master/Linux/Device_Driver/GPIO-in-Linux-Device-Driver).
 
@@ -38,4 +52,6 @@ https://user-images.githubusercontent.com/89494511/235794104-82c22e6c-1915-47c6-
 
 # References
 https://embetronicx.com/tutorials/linux/device-drivers/gpio-driver-basic-using-raspberry-pi/
+
+https://embetronicx.com/tutorials/linux/device-drivers/linux-device-driver-tutorial-part-3-passing-arguments-to-device-driver/#module_param
 
