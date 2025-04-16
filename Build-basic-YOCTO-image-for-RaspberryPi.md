@@ -25,13 +25,7 @@ git merge yocto-assignments-base/master
 git submodule update --init --recursive
 ````
 
-5. Install all required packages in ubuntu to establish Yocto environment.
-````
-sudo apt-get install gawk wget git-core diffstat unzip texinfo gcc-multilib \
->      build-essential chrpath socat cpio python3 python3-pip python3-pexpect \
->      xz-utils debianutils iputils-ping python3-git python3-jinja2 libegl1-mesa libsdl1.2-dev \
->      pylint3 xterm
-````
+5. Install all required packages in ubuntu to establish Yocto environment based on the selected yocto branch (suggested to use the one used for yocto assignments) and the corresponding yocto [system requirements](https://docs.yoctoproject.org/ref-manual/system-requirements.html) page.
 
 6. Add meta-raspberrypi(for raspberrypi machine), meta-openembedded(for meta-python and meta-networking - required for WiFi) and poky.
 ````
